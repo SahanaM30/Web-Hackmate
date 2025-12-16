@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+# HackMate
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+HackMate is a MERN-stack web app that helps students and developers find teammates for hackathons based on skills, interests, and goals.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- User registration and login (JWT)
+- Secure password hashing (bcrypt)
+- Edit profile: bio, skills, interests, location, university, “looking for team”
+- Create / view / join / leave teams
+- Search users by skill
+- Browse available teams and basic hackathon list
+- Responsive UI with Tailwind CSS
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **Frontend:** React, React Router, Axios, Tailwind CSS  
+- **Backend:** Node.js, Express.js, MongoDB (Atlas), Mongoose, JWT, bcryptjs
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Folder Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+HackMate_Final/
+├── client/            # React frontend
+│   └── src/
+│       ├── api/       # axios config
+│       ├── components/# Navbar, shared UI
+│       ├── context/   # AuthContext
+│       ├── pages/     # Landing, Login, Register, Dashboard, Profile, Teams...
+│       ├── App.js     # Routes + protected routes
+│       └── index.js   # React entry
+└── server/            # Node/Express backend
+    ├── config/        # db.js (Mongo connection)
+    ├── middleware/    # authMiddleware.js (JWT check)
+    ├── models/        # User.js, Team.js
+    ├── routes/        # auth.js, user.js, team.js
+    └── server.js      # Express app
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Environment Variables
 
-### `npm run eject`
+### `server/.env`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+PORT=5000
+MONGO_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_super_secret_jwt_key
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### `client/.env`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+REACT_APP_API_URL=http://localhost:5000/api
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`.env` files must NOT be committed to GitHub.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Run Locally
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 1. Install and run backend
 
-### Code Splitting
+```
+cd server
+npm install
+npm run dev   # or: npm start
+# backend on http://localhost:5000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 2. Install and run frontend
 
-### Analyzing the Bundle Size
+```
+cd ../client
+npm install
+npm start     # frontend on http://localhost:3000
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Basic API Routes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- `POST /api/auth/register` – Register
+- `POST /api/auth/login` – Login
+- `GET  /api/users/me` – Get current user (JWT)
+- `PUT  /api/users/me` – Update profile (JWT)
+- `GET  /api/users?skill=React` – Search users by skill
+- `POST /api/teams` – Create team (JWT)
+- `GET  /api/teams` – List teams
+- `POST /api/teams/:id/join` – Join team
+- `POST /api/teams/:id/leave` – Leave team
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Author
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built by **Sahana M** as a MERN-stack hackathon team finder.
+```
